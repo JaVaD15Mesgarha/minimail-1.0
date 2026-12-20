@@ -47,7 +47,7 @@ def main():
     parser.add_argument('port', type=int, nargs='?', default=2525)
     args = parser.parse_args()
     sock = pending = account = None
-    print('register USER | login USER | send | retry | list | fetch ID | delete ID | quit')
+    print('HELP | register <<USER>> | login <<USER>> | send | retry | list | fetch ID | delete ID | quit')
     try:
         while True:
             parts = input('mail> ').strip().split(maxsplit=1)
@@ -61,8 +61,14 @@ def main():
                 paths = []
                 q = dict(type=op)
                 if op in ('REGISTER', 'LOGIN'):
+                    if len(parts) < 2:
+                            print(f"Missing argument for {op}")
+                            continue
                     q.update(user=parts[1], password=getpass.getpass())
                 elif op in ('FETCH', 'DELETE'):
+                    if len(parts) < 2:
+                        print(f"Missing argument for {op}")
+                        continue
                     q.update(msg_id=parts[1])
                 elif op == 'SEND':
                     dest = input('To: ')
