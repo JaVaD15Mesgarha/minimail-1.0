@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db*
+data/
+downloads/
+files/
+*.tar.gz

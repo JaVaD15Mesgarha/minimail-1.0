@@ -1,7 +1,0 @@
-mode,sender,recipient,file_bytes,duration_seconds,result,sha256_src,sha256_dst,msg_id
-normal,alice@a.test,bob@b.test,1048576,1.167453,success,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,7555745b-c6d4-415e-ae5a-5bd1e4a02ef5
-loss,alice@a.test,bob@b.test,1048576,0.938890,success,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,de797ae7-f6ef-49c0-8d99-8e00a05c1c7b
-reference,alice@a.test,carol@c.test,0,0.179158,success,,,69dd03b6-085f-40ec-b8eb-01af8873f505
-reference,carol@c.test,alice@a.test,0,0.599387,success,,,16b2b5fe-01c4-487d-8169-be91dbd74f02
-reference,alice@a.test,carol@c.test,1048576,0.484716,success,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,66912e47-4f43-4f97-a27d-86d9888af9f1
-reference,carol@c.test,alice@a.test,1048576,0.421685,success,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,32ba70c8-182e-4877-a595-78f04fdc98ae

@@ -1,0 +1,2 @@
+mode,sender,recipient,file_bytes,duration_seconds,result,sha256_src,sha256_dst,msg_id
+interrupt,alice@a.test,bob@b.test,1048576,11.423391,failure,fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83,,6049f2a8-351b-4161-8c7c-37ddee448874

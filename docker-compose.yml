@@ -1,0 +1,54 @@
+services:
+  dns:
+    build: {context: ., target: dns}
+    volumes: ["./zones.txt:/app/zones.txt:ro"]
+    networks:
+      mail: {ipv4_address: 10.0.0.5}
+  a:
+    build: {context: ., target: mail}
+    depends_on: [dns]
+    environment: {DOMAIN: a.test, NAME_SERVER: 10.0.0.5}
+    volumes: ["a-data:/app/data", "./results:/app/results"]
+    ports: ["127.0.0.1:2525:2525"]
+    cap_add: [NET_ADMIN]
+    networks:
+      mail: {ipv4_address: 10.0.0.2}
+  b:
+    build: {context: ., target: mail}
+    depends_on: [dns]
+    environment: {DOMAIN: b.test, NAME_SERVER: 10.0.0.5}
+    volumes: ["b-data:/app/data"]
+    ports: ["127.0.0.1:2526:2525"]
+    cap_add: [NET_ADMIN]
+    networks:
+      mail: {ipv4_address: 10.0.0.3}
+  reference:
+    image: minimail-reference:1.0
+    pull_policy: never
+    depends_on: [dns]
+    environment:
+      DOMAIN: c.test
+      NAME_SERVER: 10.0.0.5
+      ACCOUNTS: "carol:carol-pass,dave:dave-pass"
+    ports: ["127.0.0.1:2527:2525"]
+    networks:
+      mail: {ipv4_address: 10.0.0.4}
+  tester:
+    profiles: [lab]
+    build: {context: ., target: mail}
+    command: ["sleep", "infinity"]
+    volumes: ["./results:/app/results"]
+    networks:
+      mail: {ipv4_address: 10.0.0.6}
+  client:
+    profiles: [cli]
+    build: {context: ., target: client}
+    volumes: ["./downloads:/app/downloads", "./files:/files:ro"]
+    networks: [mail]
+volumes:
+  a-data:
+  b-data:
+networks:
+  mail:
+    ipam:
+      config: [{subnet: 10.0.0.0/24}]

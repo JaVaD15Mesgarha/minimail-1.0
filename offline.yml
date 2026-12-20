@@ -1,0 +1,50 @@
+services:
+  dns:
+    image: minimail-reference:1.0
+    pull_policy: never
+    command: ["python","-u","nameserver.py"]
+    working_dir: /project
+    volumes: [".:/project:ro"]
+    networks:
+      mail: {ipv4_address: 10.0.0.5}
+  a:
+    image: minimail-reference:1.0
+    pull_policy: never
+    environment: {DOMAIN: a.test, NAME_SERVER: 10.0.0.5, DATA: /data}
+    command: ["python","-u","server.py"]
+    working_dir: /project
+    volumes: [".:/project:ro", "a-data:/data"]
+    cap_add: [NET_ADMIN]
+    networks:
+      mail: {ipv4_address: 10.0.0.2}
+  b:
+    image: minimail-reference:1.0
+    pull_policy: never
+    environment: {DOMAIN: b.test, NAME_SERVER: 10.0.0.5, DATA: /data}
+    command: ["python","-u","server.py"]
+    working_dir: /project
+    volumes: [".:/project:ro", "b-data:/data"]
+    cap_add: [NET_ADMIN]
+    networks:
+      mail: {ipv4_address: 10.0.0.3}
+  reference:
+    image: minimail-reference:1.0
+    pull_policy: never
+    environment: {DOMAIN: c.test, NAME_SERVER: 10.0.0.5, ACCOUNTS: "carol:carol-pass,dave:dave-pass"}
+    networks:
+      mail: {ipv4_address: 10.0.0.4}
+  tester:
+    image: minimail-reference:1.0
+    pull_policy: never
+    command: ["sleep", "infinity"]
+    working_dir: /project
+    volumes: [".:/project"]
+    networks:
+      mail: {ipv4_address: 10.0.0.6}
+volumes:
+  a-data:
+  b-data:
+networks:
+  mail:
+    ipam:
+      config: [{subnet: 10.0.0.0/24}]
