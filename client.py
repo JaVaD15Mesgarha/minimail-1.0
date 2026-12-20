@@ -8,6 +8,19 @@ from pathlib import Path
 
 from wire import attachments, compose, download, request
 
+def show_help():
+    print("""
+Available commands:
+  register USER  - Create a new account
+  login USER     - Login to your account
+  send           - Send an email
+  retry          - Retry pending email
+  list           - Show inbox
+  fetch ID       - Read an email
+  delete ID      - Delete an email
+  help           - Show this help
+  quit           - Exit
+    """)
 
 def fetch(sock, mid, root):
     reply = request(sock, dict(type='FETCH', msg_id=mid))
@@ -41,6 +54,9 @@ def main():
             if not parts:
                 continue
             op = parts[0].upper()
+            if op == 'HELP':
+                show_help()
+                continue
             try:
                 paths = []
                 q = dict(type=op)
