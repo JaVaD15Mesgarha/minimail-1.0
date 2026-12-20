@@ -1,0 +1,93 @@
+time="2026-12-16T21:48:38Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:48:38Z" level=warning msg="Using /lab/mail/compose.yaml"
+b-1  | 2026-12-16 21:47:11,692 b.test None REGISTER None 200 
+b-1  | 2026-12-16 21:47:18,747 b.test bob LOGIN None 200 
+b-1  | 2026-12-16 21:47:19,455 b.test a.test HELLO None 200 
+b-1  | 2026-12-16 21:47:19,509 b.test a.test RELAY 7555745b-c6d4-415e-ae5a-5bd1e4a02ef5 202 
+b-1  | 2026-12-16 21:47:19,721 b.test a.test RELAY 7555745b-c6d4-415e-ae5a-5bd1e4a02ef5 250 
+b-1  | 2026-12-16 21:47:19,742 None connection closed: peer closed connection
+b-1  | 2026-12-16 21:47:19,798 b.test bob FETCH 7555745b-c6d4-415e-ae5a-5bd1e4a02ef5 200 
+b-1  | 2026-12-16 21:47:20,024 None connection closed: peer closed connection
+b-1  | 2026-12-16 21:47:57,068 b.test None REGISTER None 409 Duplicate username or conflicting message ID
+b-1  | 2026-12-16 21:48:04,028 b.test bob LOGIN None 200 
+b-1  | 2026-12-16 21:48:04,376 b.test a.test HELLO None 200 
+b-1  | 2026-12-16 21:48:04,435 b.test a.test RELAY de797ae7-f6ef-49c0-8d99-8e00a05c1c7b 202 
+b-1  | 2026-12-16 21:48:04,723 b.test a.test RELAY de797ae7-f6ef-49c0-8d99-8e00a05c1c7b 250 
+b-1  | 2026-12-16 21:48:04,764 None connection closed: peer closed connection
+b-1  | 2026-12-16 21:48:04,806 b.test bob FETCH de797ae7-f6ef-49c0-8d99-8e00a05c1c7b 200 
+b-1  | 2026-12-16 21:48:05,053 None connection closed: peer closed connection
+a-1  | 2026-12-16 21:46:57,500 a.test None REGISTER None 200 
+a-1  | 2026-12-16 21:47:04,462 a.test alice LOGIN None 200 
+a-1  | 2026-12-16 21:47:18,853 a.test alice SEND 7555745b-c6d4-415e-ae5a-5bd1e4a02ef5 202 
+a-1  | 2026-12-16 21:47:18,962 query ('b.test', 15) attempt=1
+a-1  | 2026-12-16 21:47:19,011 query ('mail.b.test', 1) attempt=1
+a-1  | 2026-12-16 21:47:19,749 a.test alice SEND 7555745b-c6d4-415e-ae5a-5bd1e4a02ef5 200 
+a-1  | 2026-12-16 21:47:20,022 None connection closed: peer closed connection
+a-1  | 2026-12-16 21:47:43,447 a.test None REGISTER None 409 Duplicate username or conflicting message ID
+a-1  | 2026-12-16 21:47:50,199 a.test alice LOGIN None 200 
+a-1  | 2026-12-16 21:48:04,114 a.test alice SEND de797ae7-f6ef-49c0-8d99-8e00a05c1c7b 202 
+a-1  | 2026-12-16 21:48:04,258 query ('b.test', 15) attempt=1
+a-1  | 2026-12-16 21:48:04,286 query ('mail.b.test', 1) attempt=1
+a-1  | 2026-12-16 21:48:04,753 a.test alice SEND de797ae7-f6ef-49c0-8d99-8e00a05c1c7b 200 
+a-1  | 2026-12-16 21:48:05,062 None connection closed: peer closed connection
+a-1  | 2026-12-16 21:48:25,735 a.test None REGISTER None 409 Duplicate username or conflicting message ID
+a-1  | 2026-12-16 21:48:32,642 a.test alice LOGIN None 200 
+a-1  | 2026-12-16 21:48:33,881 query ('c.test', 15) attempt=1
+a-1  | 2026-12-16 21:48:33,902 query ('mail.c.test', 1) attempt=1
+a-1  | 2026-12-16 21:48:33,996 a.test alice SEND 69dd03b6-085f-40ec-b8eb-01af8873f505 200 
+a-1  | 2026-12-16 21:48:34,544 a.test c.test HELLO None 200 
+a-1  | 2026-12-16 21:48:34,587 a.test c.test RELAY 16b2b5fe-01c4-487d-8169-be91dbd74f02 250 
+dns-1  | INFO:root:DNS b.test kind=15 answers=1 rcode=0
+a-1    | 2026-12-16 21:48:34,604 a.test c.test QUIT None 200 
+dns-1  | INFO:root:DNS mail.b.test kind=1 answers=1 rcode=0
+dns-1  | INFO:root:DNS b.test kind=15 answers=1 rcode=0
+dns-1  | INFO:root:DNS mail.b.test kind=1 answers=1 rcode=0
+dns-1  | INFO:root:DNS c.test kind=15 answers=1 rcode=0
+dns-1  | INFO:root:DNS mail.c.test kind=1 answers=1 rcode=0
+dns-1  | INFO:root:DNS a.test kind=15 answers=1 rcode=0
+dns-1  | INFO:root:DNS mail.a.test kind=1 answers=1 rcode=0
+a-1    | 2026-12-16 21:48:34,642 a.test alice FETCH 16b2b5fe-01c4-487d-8169-be91dbd74f02 200 
+a-1    | 2026-12-16 21:48:34,716 a.test alice SEND 66912e47-4f43-4f97-a27d-86d9888af9f1 202 
+a-1    | 2026-12-16 21:48:34,801 cache hit ('c.test', 15)
+a-1    | 2026-12-16 21:48:34,808 cache hit ('mail.c.test', 1)
+a-1    | 2026-12-16 21:48:35,011 a.test alice SEND 66912e47-4f43-4f97-a27d-86d9888af9f1 200 
+a-1    | 2026-12-16 21:48:35,334 a.test c.test HELLO None 200 
+a-1    | 2026-12-16 21:48:35,359 a.test c.test RELAY 32ba70c8-182e-4877-a595-78f04fdc98ae 202 
+a-1    | 2026-12-16 21:48:35,432 a.test c.test RELAY 32ba70c8-182e-4877-a595-78f04fdc98ae 250 
+a-1    | 2026-12-16 21:48:35,442 a.test c.test QUIT None 200 
+a-1    | 2026-12-16 21:48:35,480 a.test alice FETCH 32ba70c8-182e-4877-a595-78f04fdc98ae 200 
+a-1    | 2026-12-16 21:48:35,669 None connection closed: peer closed connection
+reference-1  | 2026-12-16 21:46:45,638 [c.test] INFO created account carol@c.test
+reference-1  | 2026-12-16 21:46:47,685 [c.test] INFO created account dave@c.test
+reference-1  | 2026-12-16 21:46:47,697 [c.test] INFO reference server for c.test listening on 0.0.0.0:2525 (TCP), name server 10.0.0.5:53
+reference-1  | 2026-12-16 21:48:32,676 [c.test] INFO 10.0.0.6:39868 connected
+reference-1  | 2026-12-16 21:48:33,851 [c.test] INFO 10.0.0.6:39868 [carol@c.test] LOGIN -> 200
+reference-1  | 2026-12-16 21:48:33,934 [c.test] INFO 10.0.0.2:60982 connected
+reference-1  | 2026-12-16 21:48:33,945 [c.test] INFO 10.0.0.2:60982 [server a.test] HELLO -> 200
+reference-1  | 2026-12-16 21:48:33,978 [c.test] INFO 10.0.0.2:60982 [server a.test] RELAY -> 250
+reference-1  | 2026-12-16 21:48:33,991 [c.test] INFO 10.0.0.2:60982 closing: client closed the connection
+reference-1  | 2026-12-16 21:48:34,006 [c.test] INFO 10.0.0.2:60982 disconnected
+reference-1  | 2026-12-16 21:48:34,030 [c.test] INFO 10.0.0.6:39868 [carol@c.test] FETCH -> 200
+reference-1  | 2026-12-16 21:48:34,076 [c.test] INFO query a.test MX -> rcode 0, 1 answer(s) (attempt 1)
+reference-1  | 2026-12-16 21:48:34,100 [c.test] INFO query mail.a.test A -> rcode 0, 1 answer(s) (attempt 1)
+reference-1  | 2026-12-16 21:48:34,105 [c.test] INFO relaying 16b2b5fe-01c4-487d-8169-be91dbd74f02 to mail.a.test (10.0.0.2:2525)
+reference-1  | 2026-12-16 21:48:34,596 [c.test] INFO relay of 16b2b5fe-01c4-487d-8169-be91dbd74f02 accepted by mail.a.test
+reference-1  | 2026-12-16 21:48:34,612 [c.test] INFO 10.0.0.6:39868 [carol@c.test] SEND -> 200
+reference-1  | 2026-12-16 21:48:34,823 [c.test] INFO 10.0.0.2:60984 connected
+reference-1  | 2026-12-16 21:48:34,827 [c.test] INFO 10.0.0.2:60984 [server a.test] HELLO -> 200
+reference-1  | 2026-12-16 21:48:34,844 [c.test] INFO 10.0.0.2:60984 [server a.test] RELAY -> 202
+reference-1  | 2026-12-16 21:48:34,969 [c.test] INFO 10.0.0.2:60984 RELAY 66912e47-4f43-4f97-a27d-86d9888af9f1: received 1 attachment(s), 1048576 bytes, hashes OK
+reference-1  | 2026-12-16 21:48:34,989 [c.test] INFO 10.0.0.2:60984 [server a.test] RELAY -> 250
+reference-1  | 2026-12-16 21:48:34,999 [c.test] INFO 10.0.0.2:60984 closing: client closed the connection
+reference-1  | 2026-12-16 21:48:35,007 [c.test] INFO 10.0.0.2:60984 disconnected
+reference-1  | 2026-12-16 21:48:35,034 [c.test] INFO 10.0.0.6:39868 [carol@c.test] FETCH -> 200
+reference-1  | 2026-12-16 21:48:35,105 [c.test] INFO 10.0.0.6:39868 [carol@c.test] FETCH sent 1 attachment(s) of 66912e47-4f43-4f97-a27d-86d9888af9f1
+reference-1  | 2026-12-16 21:48:35,229 [c.test] INFO 10.0.0.6:39868 [carol@c.test] SEND -> 202
+reference-1  | 2026-12-16 21:48:35,308 [c.test] INFO 10.0.0.6:39868 SEND 32ba70c8-182e-4877-a595-78f04fdc98ae: received 1 attachment(s), 1048576 bytes, hashes OK
+reference-1  | 2026-12-16 21:48:35,311 [c.test] INFO cache hit a.test MX
+reference-1  | 2026-12-16 21:48:35,312 [c.test] INFO cache hit mail.a.test A
+reference-1  | 2026-12-16 21:48:35,313 [c.test] INFO relaying 32ba70c8-182e-4877-a595-78f04fdc98ae to mail.a.test (10.0.0.2:2525)
+reference-1  | 2026-12-16 21:48:35,438 [c.test] INFO relay of 32ba70c8-182e-4877-a595-78f04fdc98ae accepted by mail.a.test
+reference-1  | 2026-12-16 21:48:35,453 [c.test] INFO 10.0.0.6:39868 [carol@c.test] SEND -> 200
+reference-1  | 2026-12-16 21:48:35,654 [c.test] INFO 10.0.0.6:39868 closing: client closed the connection
+reference-1  | 2026-12-16 21:48:35,665 [c.test] INFO 10.0.0.6:39868 disconnected

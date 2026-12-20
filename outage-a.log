@@ -1,0 +1,7 @@
+2026-12-16 21:54:23,447 a.test None REGISTER None 200 
+2026-12-16 21:54:30,699 a.test alice LOGIN None 200 
+2026-12-16 21:54:45,255 a.test alice SEND 6049f2a8-351b-4161-8c7c-37ddee448874 202 
+2026-12-16 21:54:45,392 query ('b.test', 15) attempt=1
+2026-12-16 21:54:45,440 query ('mail.b.test', 1) attempt=1
+2026-12-16 21:54:56,630 a.test alice SEND 6049f2a8-351b-4161-8c7c-37ddee448874 451 DNS or relay failed: timed out
+2026-12-16 21:54:56,685 None connection closed: peer closed connection

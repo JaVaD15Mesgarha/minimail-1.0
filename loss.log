@@ -1,0 +1,11 @@
+time="2026-12-16T21:47:26Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:47:26Z" level=warning msg="Using /lab/mail/compose.yaml"
+time="2026-12-16T21:47:27Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:47:27Z" level=warning msg="Using /lab/mail/compose.yaml"
+{"type": "REGISTER", "code": 409, "message": "Duplicate username or conflicting message ID"}
+{"type": "LOGIN", "code": 200}
+{"type": "REGISTER", "code": 409, "message": "Duplicate username or conflicting message ID"}
+{"type": "LOGIN", "code": 200}
+{"type": "SEND", "code": 200, "msg_id": "de797ae7-f6ef-49c0-8d99-8e00a05c1c7b"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "de797ae7-f6ef-49c0-8d99-8e00a05c1c7b", "from": "alice@a.test", "to": "bob@b.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [{"name": "sample.bin", "size": 1048576, "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"}], "read": true}, "saved": "/tmp/tmp_h5snntx/d370d569-9423-4b93-b511-a45d754a7bf5"}
+['loss', 'alice@a.test', 'bob@b.test', 1048576, '0.938890', 'success', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', 'de797ae7-f6ef-49c0-8d99-8e00a05c1c7b']

@@ -1,0 +1,14 @@
+b eth0 down
+Wed Dec 16 21:54:46 UTC 2026
+-rw-r--r--    1 root     root         65536 Dec 16 21:54 /proc/2743/root/data/tmpeah06lu2/0
+b eth0 up, interrupted=yes
+Wed Dec 16 21:55:10 UTC 2026
+total 68
+drwxr-xr-x    2 root     root           100 Dec 16 21:54 .
+drwxr-xr-x    1 root     root            80 Dec 16 21:53 ..
+-rw-r--r--    1 root     root         24576 Dec 16 21:54 mail.db
+-rw-r--r--    1 root     root         32768 Dec 16 21:54 mail.db-shm
+-rw-r--r--    1 root     root          8272 Dec 16 21:54 mail.db-wal
+{"type": "REGISTER", "code": 409, "message": "Duplicate username or conflicting message ID"}
+{"type": "LOGIN", "code": 200}
+{'type': 'LIST', 'code': 200, 'messages': []}

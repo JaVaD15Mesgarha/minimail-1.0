@@ -1,0 +1,11 @@
+time="2026-12-16T21:46:26Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:46:26Z" level=warning msg="Using /lab/mail/compose.yaml"
+time="2026-12-16T21:46:27Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:46:27Z" level=warning msg="Using /lab/mail/compose.yaml"
+{"type": "REGISTER", "code": 200}
+{"type": "LOGIN", "code": 200}
+{"type": "REGISTER", "code": 200}
+{"type": "LOGIN", "code": 200}
+{"type": "SEND", "code": 200, "msg_id": "7555745b-c6d4-415e-ae5a-5bd1e4a02ef5"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "7555745b-c6d4-415e-ae5a-5bd1e4a02ef5", "from": "alice@a.test", "to": "bob@b.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [{"name": "sample.bin", "size": 1048576, "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"}], "read": true}, "saved": "/tmp/tmpns0ghiyh/6f338420-50c8-4799-a9fc-5099c1b83d34"}
+['normal', 'alice@a.test', 'bob@b.test', 1048576, '1.167453', 'success', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', '7555745b-c6d4-415e-ae5a-5bd1e4a02ef5']

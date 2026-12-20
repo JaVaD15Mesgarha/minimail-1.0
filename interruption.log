@@ -1,0 +1,15 @@
+{"type": "REGISTER", "code": 200}
+{"type": "LOGIN", "code": 200}
+{"type": "REGISTER", "code": 200}
+{"type": "LOGIN", "code": 200}
+{"type": "SEND", "code": 451, "msg_id": "6049f2a8-351b-4161-8c7c-37ddee448874", "message": "DNS or relay failed: timed out"}
+['interrupt', 'alice@a.test', 'bob@b.test', 1048576, '11.423391', 'failure', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', '', '6049f2a8-351b-4161-8c7c-37ddee448874']
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/project/bench.py", line 78, in run
+    transfer(a, b, 'alice@a.test', 'bob@b.test', [file], mode, folder, csv_path)
+  File "/project/bench.py", line 38, in transfer
+    check(request(src, mail, files), 200)
+  File "/project/bench.py", line 19, in check
+    raise RuntimeError(reply)
+RuntimeError: {'type': 'SEND', 'code': 451, 'msg_id': '6049f2a8-351b-4161-8c7c-37ddee448874', 'message': 'DNS or relay failed: timed out'}

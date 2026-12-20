@@ -1,0 +1,19 @@
+time="2026-12-16T21:48:09Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:48:09Z" level=warning msg="Using /lab/mail/compose.yaml"
+time="2026-12-16T21:48:09Z" level=warning msg="Found multiple config files with supported names: /lab/mail/compose.yaml, /lab/mail/docker-compose.yml"
+time="2026-12-16T21:48:09Z" level=warning msg="Using /lab/mail/compose.yaml"
+{"type": "REGISTER", "code": 409, "message": "Duplicate username or conflicting message ID"}
+{"type": "LOGIN", "code": 200}
+{"type": "LOGIN", "code": 200}
+{"type": "SEND", "code": 200, "msg_id": "69dd03b6-085f-40ec-b8eb-01af8873f505"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "69dd03b6-085f-40ec-b8eb-01af8873f505", "from": "alice@a.test", "to": "carol@c.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [], "read": true}}
+['reference', 'alice@a.test', 'carol@c.test', 0, '0.179158', 'success', '', '', '69dd03b6-085f-40ec-b8eb-01af8873f505']
+{"type": "SEND", "code": 200, "msg_id": "16b2b5fe-01c4-487d-8169-be91dbd74f02"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "16b2b5fe-01c4-487d-8169-be91dbd74f02", "from": "carol@c.test", "to": "alice@a.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [], "read": true}}
+['reference', 'carol@c.test', 'alice@a.test', 0, '0.599387', 'success', '', '', '16b2b5fe-01c4-487d-8169-be91dbd74f02']
+{"type": "SEND", "code": 200, "msg_id": "66912e47-4f43-4f97-a27d-86d9888af9f1"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "66912e47-4f43-4f97-a27d-86d9888af9f1", "from": "alice@a.test", "to": "carol@c.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [{"name": "sample.bin", "size": 1048576, "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"}], "read": true}, "saved": "/tmp/tmp3ea8o_ha/e2acfa13-8e73-40ce-bcec-48ddbad35a8e"}
+['reference', 'alice@a.test', 'carol@c.test', 1048576, '0.484716', 'success', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', '66912e47-4f43-4f97-a27d-86d9888af9f1']
+{"type": "SEND", "code": 200, "msg_id": "32ba70c8-182e-4877-a595-78f04fdc98ae"}
+{"type": "FETCH", "code": 200, "mail": {"msg_id": "32ba70c8-182e-4877-a595-78f04fdc98ae", "from": "carol@c.test", "to": "alice@a.test", "subject": "سلام", "body": "MiniMail ✓", "attachments": [{"name": "sample.bin", "size": 1048576, "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"}], "read": true}, "saved": "/tmp/tmp3ea8o_ha/0dbd700c-e5a3-4386-9af7-f340bec09f05"}
+['reference', 'carol@c.test', 'alice@a.test', 1048576, '0.421685', 'success', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', 'fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83', '32ba70c8-182e-4877-a595-78f04fdc98ae']
