@@ -88,7 +88,13 @@ def main():
                     subject = input('Subject: ')
                     body = input('Body: ')
                     while name := input('File path (Enter to finish): '):
-                        paths.append(Path(name.strip('"')).resolve())
+                        path = Path(name.strip('"')).resolve()
+
+                        if not path.is_file():
+                            print("File does not exist:", path)
+                            continue
+
+                        paths.append(path)
                     q = compose(dest, subject, body, paths)
                     pending = account, q, paths
                     print('ID', q['msg_id'])
