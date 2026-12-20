@@ -40,6 +40,19 @@ def fetch(sock, mid, root):
             reply['saved'] = str(dest)
     return reply
 
+def display_inbox(messages):
+    if not messages:
+        print("Your inbox is empty.")
+        return
+
+    for mail in messages:
+        status = "READ" if mail["read"] else "UNREAD"
+
+        print("-" * 50)
+        print("Status:", status)
+        print("From:", mail["from"])
+        print("Subject:", mail["subject"])
+        print("ID:", mail["msg_id"])
 
 def main():
     parser = argparse.ArgumentParser()
@@ -93,7 +106,10 @@ def main():
                     reply = fetch(sock, parts[1], 'downloads')
                 else:
                     reply = request(sock, q, paths)
-                print(json.dumps(reply, ensure_ascii=False, indent=2))
+                if op == 'LIST' and reply['code'] == 200:
+                    display_inbox(reply['messages'])
+                else:
+                    print(json.dumps(reply, ensure_ascii=False, indent=2))
                 if op == 'LOGIN' and reply['code'] == 200:
                     account = q['user']
                 if q['type'] == 'SEND' and reply['code'] != 451:
