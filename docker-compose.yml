@@ -7,7 +7,10 @@ services:
   a:
     build: {context: ., target: mail}
     depends_on: [dns]
-    environment: {DOMAIN: a.test, NAME_SERVER: 10.0.0.5}
+        environment:
+      DOMAIN: a.test
+      NAME_SERVER: 10.0.0.5
+      IDLE_TIMEOUT: "${IDLE_TIMEOUT:-300}"
     volumes: ["a-data:/app/data", "./results:/app/results"]
     ports: ["127.0.0.1:2525:2525"]
     cap_add: [NET_ADMIN]
@@ -16,7 +19,10 @@ services:
   b:
     build: {context: ., target: mail}
     depends_on: [dns]
-    environment: {DOMAIN: b.test, NAME_SERVER: 10.0.0.5}
+       environment:
+      DOMAIN: b.test
+      NAME_SERVER: 10.0.0.5
+      IDLE_TIMEOUT: "${IDLE_TIMEOUT:-300}"
     volumes: ["b-data:/app/data"]
     ports: ["127.0.0.1:2526:2525"]
     cap_add: [NET_ADMIN]

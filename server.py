@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import logging
+import math
 import os
 import shutil
 import socket
@@ -52,8 +53,14 @@ class Server(socketserver.ThreadingTCPServer):
     request_queue_size = 64
 
     def __init__(self, bind, host, folder, dns, relay_port=2525):
-        self.domain = domain(host)
-        self.folder = Path(folder)
+        self.idle_timeout = float(os.getenv('IDLE_TIMEOUT', '300'))
+
+        if not math.isfinite(self.idle_timeout) or not 0 < self.idle_timeout <= 2147483:
+            raise ValueError(
+                'IDLE_TIMEOUT must be positive and at most 2147483 seconds'
+            )
+
+        self.domain = domain(host)        self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.database = self.folder / 'mail.db'
         self.resolver = Resolver(dns)
@@ -86,9 +93,10 @@ class Session(socketserver.BaseRequestHandler):
                      self.command, self.mid, code, obj.get('message', ''))
         self.request.sendall(data)
 
-    def handle(self):
-        self.request.settimeout(300)
-        try:
+        def handle(self):
+        peer = self.client_address
+        logging.info('Connected %s:%s', *peer)
+        self.request.settimeout(self.server.idle_timeout)        try:
             with closing(sqlite3.connect(self.server.database)) as self.db:
                 while True:
                     self.command, self.mid = 'ERROR', None
@@ -114,8 +122,10 @@ class Session(socketserver.BaseRequestHandler):
                     except sqlite3.Error:
                         logging.exception('database %s', self.mid)
                         self.reply(451, 'Database unavailable')
-        except OSError as exc:
+                except OSError as exc:
             logging.warning('%s connection closed: %s', getattr(self, 'mid', None), exc)
+        finally:
+            logging.info('Disconnected %s:%s', *peer)
 
     def process(self, q):
         op = self.command
@@ -187,16 +197,41 @@ class Session(socketserver.BaseRequestHandler):
             with self.db:
                 result = self.db.execute('UPDATE mails SET deleted=1' + where, args)
             return self.reply(200 if result.rowcount else 404)
-        with self.db:
-            row = self.db.execute('UPDATE mails SET seen=1' + where + ' RETURNING payload',
-                                  args).fetchone()
+                row = self.db.execute(
+            'SELECT payload FROM mails' + where,
+            args
+        ).fetchone()
         if not row:
             return self.reply(404)
         mail = dict(json.loads(row[0]), read=True)
         items = mail['attachments']
         paths = [self.server.folder / self.mid.lower() / str(i) for i in range(len(items))]
-        if not all(p.is_file() for p in paths):
-            return self.reply(451, 'Stored file unavailable')
+                for path, item in zip(paths, items):
+            try:
+                if not path.is_file() or path.stat().st_size != item['size']:
+                    return self.reply(
+                        451,
+                        'Stored file unavailable'
+                    )
+
+                with path.open('rb'):
+                    pass
+
+            except OSError:
+                return self.reply(
+                    451,
+                    'Stored file unavailable'
+                )
+
+        with self.db:
+            changed = self.db.execute(
+                'UPDATE mails SET seen=1' + where,
+                args
+            ).rowcount
+
+        if not changed:
+            return self.reply(404)
+
         self.reply(200, mail=mail)
         transmit(self.request, paths, items)
 
