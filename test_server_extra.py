@@ -146,3 +146,40 @@ class ServerTests(unittest.TestCase):
                 request(sock, dict(type='LIST'))['messages'][0]['read'],
                 True
             )
+                def test_duplicate_registration_race(self):
+        barrier = threading.Barrier(5, timeout=10)
+
+        def register(_):
+            with self.connect() as sock:
+                barrier.wait()
+
+                return request(
+                    sock,
+                    dict(
+                        type='REGISTER',
+                        user='shared',
+                        password='demo'
+                    )
+                )['code']
+
+        with concurrent.futures.ThreadPoolExecutor(
+            max_workers=5
+        ) as pool:
+            codes = list(pool.map(register, range(5)))
+
+        self.assertCountEqual(
+            codes,
+            [200, 409, 409, 409, 409]
+        )
+
+        with self.connect() as sock:
+            login = request(
+                sock,
+                dict(
+                    type='LOGIN',
+                    user='shared',
+                    password='demo'
+                )
+            )
+
+            self.assertEqual(login['code'], 200)
