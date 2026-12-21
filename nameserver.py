@@ -8,6 +8,9 @@ import socketserver
 import struct
 import time
 from struct import pack, unpack_from
+#importing threading for Resolver class]
+import threading
+
 
 A, MX = 1, 15
 RECORD_NAMES = {
@@ -100,8 +103,11 @@ class Resolver:
     def __init__(self, address):
         self.address = address
         self.cache = {}
+        self.cache_lock = threading.Lock()
 
     def query(self, name, kind):
+        self.clear_expired_cache()
+
         key = domain(name), kind
         until, value = self.cache.get(key, (0, None))
         if time.monotonic() < until:
@@ -146,6 +152,18 @@ class Resolver:
                 self.cache[key] = time.monotonic() + ttl, value
                 return value
         raise TimeoutError("DNS timeout after four attempts")
+    #deifining clear expired cache function
+    def clear_expired_cache(self):
+        now = time.monotonic()
+
+        with self.cache_lock:
+            expired = [
+                key for key, (expiry, _) in self.cache.items()
+                if expiry <= now
+            ]
+
+            for key in expired:
+                del self.cache[key]
 
     def resolve(self, name):
         return self.query(self.query(name, MX), A)
