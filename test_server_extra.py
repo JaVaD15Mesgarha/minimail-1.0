@@ -93,3 +93,56 @@ class ServerTests(unittest.TestCase):
                     self.root,
                     ('127.0.0.1', 53)
                 )
+                    def test_missing_attachment_keeps_mail_unread(self):
+        from client import fetch
+
+        file = self.root / 'sample.bin'
+        file.write_bytes(b'abc')
+
+        with self.connect() as sock:
+            for op in ('REGISTER', 'LOGIN'):
+                reply = request(
+                    sock,
+                    dict(type=op, user='eve', password='demo')
+                )
+                self.assertEqual(reply['code'], 200)
+
+            mail = compose(
+                'eve@a.test',
+                'test',
+                'body',
+                [file]
+            )
+
+            self.assertEqual(
+                request(sock, mail, [file])['code'],
+                200
+            )
+
+            mid = mail['msg_id']
+            stored = self.root / mid / '0'
+            backup = stored.rename(
+                stored.with_name('backup')
+            )
+
+            self.assertEqual(
+                fetch(sock, mid, self.root / 'out')['code'],
+                451
+            )
+
+            self.assertIs(
+                request(sock, dict(type='LIST'))['messages'][0]['read'],
+                False
+            )
+
+            backup.rename(stored)
+
+            self.assertEqual(
+                fetch(sock, mid, self.root / 'out')['code'],
+                200
+            )
+
+            self.assertIs(
+                request(sock, dict(type='LIST'))['messages'][0]['read'],
+                True
+            )

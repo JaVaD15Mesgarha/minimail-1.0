@@ -197,16 +197,41 @@ class Session(socketserver.BaseRequestHandler):
             with self.db:
                 result = self.db.execute('UPDATE mails SET deleted=1' + where, args)
             return self.reply(200 if result.rowcount else 404)
-        with self.db:
-            row = self.db.execute('UPDATE mails SET seen=1' + where + ' RETURNING payload',
-                                  args).fetchone()
+                row = self.db.execute(
+            'SELECT payload FROM mails' + where,
+            args
+        ).fetchone()
         if not row:
             return self.reply(404)
         mail = dict(json.loads(row[0]), read=True)
         items = mail['attachments']
         paths = [self.server.folder / self.mid.lower() / str(i) for i in range(len(items))]
-        if not all(p.is_file() for p in paths):
-            return self.reply(451, 'Stored file unavailable')
+                for path, item in zip(paths, items):
+            try:
+                if not path.is_file() or path.stat().st_size != item['size']:
+                    return self.reply(
+                        451,
+                        'Stored file unavailable'
+                    )
+
+                with path.open('rb'):
+                    pass
+
+            except OSError:
+                return self.reply(
+                    451,
+                    'Stored file unavailable'
+                )
+
+        with self.db:
+            changed = self.db.execute(
+                'UPDATE mails SET seen=1' + where,
+                args
+            ).rowcount
+
+        if not changed:
+            return self.reply(404)
+
         self.reply(200, mail=mail)
         transmit(self.request, paths, items)
 
