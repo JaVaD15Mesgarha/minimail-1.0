@@ -11,6 +11,35 @@ import socketserver
 import threading
 import unittest
 import nameserver as dns
+import unittest
+from wire import attachments
+
+
+class AttachmentValidationTests(unittest.TestCase):
+
+    def test_negative_size(self):
+        with self.assertRaises(ValueError):
+            attachments([{
+                "name": "file.txt",
+                "size": -1,
+                "sha256": "a" * 64
+            }])
+
+    def test_invalid_hash(self):
+        with self.assertRaises(ValueError):
+            attachments([{
+                "name": "file.txt",
+                "size": 10,
+                "sha256": "invalid"
+            }])
+
+    def test_invalid_filename(self):
+        with self.assertRaises(ValueError):
+            attachments([{
+                "name": "../file.txt",
+                "size": 10,
+                "sha256": "a" * 64
+            }])
 
 
 class NetworkTests(unittest.TestCase):
