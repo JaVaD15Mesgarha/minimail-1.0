@@ -86,7 +86,9 @@ class Session(socketserver.BaseRequestHandler):
                      self.command, self.mid, code, obj.get('message', ''))
         self.request.sendall(data)
 
-    def handle(self):
+        def handle(self):
+        peer = self.client_address
+        logging.info('Connected %s:%s', *peer)
         self.request.settimeout(300)
         try:
             with closing(sqlite3.connect(self.server.database)) as self.db:
@@ -114,8 +116,10 @@ class Session(socketserver.BaseRequestHandler):
                     except sqlite3.Error:
                         logging.exception('database %s', self.mid)
                         self.reply(451, 'Database unavailable')
-        except OSError as exc:
+                except OSError as exc:
             logging.warning('%s connection closed: %s', getattr(self, 'mid', None), exc)
+        finally:
+            logging.info('Disconnected %s:%s', *peer)
 
     def process(self, q):
         op = self.command
