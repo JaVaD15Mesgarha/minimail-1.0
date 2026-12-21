@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import logging
+import math
 import os
 import shutil
 import socket
@@ -52,8 +53,14 @@ class Server(socketserver.ThreadingTCPServer):
     request_queue_size = 64
 
     def __init__(self, bind, host, folder, dns, relay_port=2525):
-        self.domain = domain(host)
-        self.folder = Path(folder)
+        self.idle_timeout = float(os.getenv('IDLE_TIMEOUT', '300'))
+
+        if not math.isfinite(self.idle_timeout) or not 0 < self.idle_timeout <= 2147483:
+            raise ValueError(
+                'IDLE_TIMEOUT must be positive and at most 2147483 seconds'
+            )
+
+        self.domain = domain(host)        self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.database = self.folder / 'mail.db'
         self.resolver = Resolver(dns)
@@ -89,8 +96,7 @@ class Session(socketserver.BaseRequestHandler):
         def handle(self):
         peer = self.client_address
         logging.info('Connected %s:%s', *peer)
-        self.request.settimeout(300)
-        try:
+        self.request.settimeout(self.server.idle_timeout)        try:
             with closing(sqlite3.connect(self.server.database)) as self.db:
                 while True:
                     self.command, self.mid = 'ERROR', None

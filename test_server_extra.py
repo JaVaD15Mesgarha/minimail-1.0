@@ -61,3 +61,35 @@ class ServerTests(unittest.TestCase):
             log = '\n'.join(captured.output)
             self.assertIn(f'Connected {host}:{port}', log)
             self.assertIn(f'Disconnected {host}:{port}', log)
+                def test_idle_timeout(self):
+        with patch.dict(os.environ, IDLE_TIMEOUT='0.15'):
+            with Server(
+                ('127.0.0.1', 0),
+                'a.test',
+                self.root,
+                ('127.0.0.1', 53)
+            ) as srv:
+                thread = threading.Thread(
+                    target=srv.serve_forever,
+                    args=(0.02,),
+                    daemon=True
+                )
+                thread.start()
+
+                try:
+                    with socket.create_connection(
+                        srv.server_address,
+                        timeout=3
+                    ) as sock:
+                        self.assertEqual(sock.recv(1), b'')
+                finally:
+                    srv.shutdown()
+
+        for invalid in ('0', '-1', 'inf', 'nan', 'oops'):
+            with patch.dict(os.environ, IDLE_TIMEOUT=invalid), self.assertRaises(ValueError):
+                Server(
+                    ('127.0.0.1', 0),
+                    'a.test',
+                    self.root,
+                    ('127.0.0.1', 53)
+                )
