@@ -8,8 +8,16 @@ import socketserver
 import struct
 import time
 from struct import pack, unpack_from
+#importing threading for Resolver class]
+import threading
+
 
 A, MX = 1, 15
+RECORD_NAMES = {
+    A: "A",
+    MX: "MX"
+}
+
 
 
 def domain(name):
@@ -79,7 +87,8 @@ class Handler(socketserver.BaseRequestHandler):
             status = 3 if records is None else 0
             header = pack('!6H', ident, 0x8400 | (flags & 256) | status,
                           1, len(answers), 0, 0)
-            logging.info("DNS %s kind=%d answers=%d rcode=%d", name, kind, len(answers), status)
+            logging.info("DNS query: domain=%s type=%s answers=%d rcode=%d", name, RECORD_NAMES.get(kind, str(kind)),len(answers),status)
+            #edited logging.info 
             sock.sendto(header + data[12:pos+4] + b''.join(encode(name)+r for r in answers),
                         self.client_address)
         except (IndexError, ValueError, struct.error):
@@ -94,8 +103,11 @@ class Resolver:
     def __init__(self, address):
         self.address = address
         self.cache = {}
+        self.cache_lock = threading.Lock()
 
     def query(self, name, kind):
+        self.clear_expired_cache()
+
         key = domain(name), kind
         until, value = self.cache.get(key, (0, None))
         if time.monotonic() < until:
@@ -140,6 +152,18 @@ class Resolver:
                 self.cache[key] = time.monotonic() + ttl, value
                 return value
         raise TimeoutError("DNS timeout after four attempts")
+    #deifining clear expired cache function
+    def clear_expired_cache(self):
+        now = time.monotonic()
+
+        with self.cache_lock:
+            expired = [
+                key for key, (expiry, _) in self.cache.items()
+                if expiry <= now
+            ]
+
+            for key in expired:
+                del self.cache[key]
 
     def resolve(self, name):
         return self.query(self.query(name, MX), A)

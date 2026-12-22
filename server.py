@@ -60,7 +60,8 @@ class Server(socketserver.ThreadingTCPServer):
                 'IDLE_TIMEOUT must be positive and at most 2147483 seconds'
             )
 
-        self.domain = domain(host)        self.folder = Path(folder)
+        self.domain = domain(host)        
+        self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.database = self.folder / 'mail.db'
         self.resolver = Resolver(dns)
@@ -79,8 +80,13 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 class Session(socketserver.BaseRequestHandler):
-    role = 'guest'
-    identity = None
+    def setup(self):
+        super().setup()
+        # These must be per-connection, not shared between handler instances.
+        self.role = 'guest'
+        self.identity = None
+        self.command = 'ERROR'
+        self.mid = None
 
     def reply(self, code, reason='', **extra):
         obj = dict(type=self.command, code=code, **extra)
@@ -93,10 +99,11 @@ class Session(socketserver.BaseRequestHandler):
                      self.command, self.mid, code, obj.get('message', ''))
         self.request.sendall(data)
 
-        def handle(self):
+    def handle(self):
         peer = self.client_address
         logging.info('Connected %s:%s', *peer)
-        self.request.settimeout(self.server.idle_timeout)        try:
+        self.request.settimeout(self.server.idle_timeout)        
+        try:
             with closing(sqlite3.connect(self.server.database)) as self.db:
                 while True:
                     self.command, self.mid = 'ERROR', None
@@ -122,7 +129,7 @@ class Session(socketserver.BaseRequestHandler):
                     except sqlite3.Error:
                         logging.exception('database %s', self.mid)
                         self.reply(451, 'Database unavailable')
-                except OSError as exc:
+        except OSError as exc:
             logging.warning('%s connection closed: %s', getattr(self, 'mid', None), exc)
         finally:
             logging.info('Disconnected %s:%s', *peer)
@@ -173,7 +180,6 @@ class Session(socketserver.BaseRequestHandler):
         mail = {'msg_id': mid, 'from': sender, 'to': q['to'],
                 'subject': field(q, 'subject', True), 'body': field(q, 'body', True),
                 'attachments': items}
-        frame(dict(type='FETCH', code=200, mail=dict(mail, read=True)))
         local = dest == self.server.domain
         if local and not self.db.execute('SELECT 1 FROM accounts WHERE name=?', (recipient,)).fetchone():
             return self.reply(550)
@@ -197,16 +203,14 @@ class Session(socketserver.BaseRequestHandler):
             with self.db:
                 result = self.db.execute('UPDATE mails SET deleted=1' + where, args)
             return self.reply(200 if result.rowcount else 404)
-                row = self.db.execute(
-            'SELECT payload FROM mails' + where,
-            args
-        ).fetchone()
+
+        row = self.db.execute('SELECT payload FROM mails' + where, args).fetchone()
         if not row:
             return self.reply(404)
         mail = dict(json.loads(row[0]), read=True)
         items = mail['attachments']
         paths = [self.server.folder / self.mid.lower() / str(i) for i in range(len(items))]
-                for path, item in zip(paths, items):
+        for path, item in zip(paths, items):
             try:
                 if not path.is_file() or path.stat().st_size != item['size']:
                     return self.reply(
